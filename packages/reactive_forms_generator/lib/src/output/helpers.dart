@@ -18,6 +18,16 @@ void replaceNode(AstNode oldNode, AstNode newNode) {
     }
   }
 
+  if (parent is BlockEnumBodyImpl &&
+      oldNode is ClassMemberImpl &&
+      newNode is ClassMemberImpl) {
+    final index = parent.members.indexOf(oldNode);
+    if (index != -1) {
+      parent.members[index] = newNode;
+      return;
+    }
+  }
+
   if (parent is CompilationUnitImpl &&
       oldNode is CompilationUnitMemberImpl &&
       newNode is CompilationUnitMemberImpl) {

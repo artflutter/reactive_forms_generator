@@ -1,3 +1,7 @@
+## [7.5.0-beta14]
+
+* fix `replaceNode: unhandled parent BlockEnumBodyImpl` crash on enums declaring a constructor in output mode
+
 ## [7.5.0-beta13]
 
 * analyzer 13 support
